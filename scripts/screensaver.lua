@@ -57,7 +57,7 @@ function ScreenSaver:setPicture(filename)
 
 	self.renderList:add(rectangle)
 
-	if not app.isPictureFrame then
+	if not app.isPictureFrame and weather.valid then
 		local texture <close> = Texture(self.font, weather.temperature .. '°', Color 'bbb')
 		local yjitter = math.random(5, app.height - 25 - texture.height)
 		local rectangle = Rectangle(texture, { app.width - texture.width - 25, yjitter, 0, 0 })

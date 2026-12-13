@@ -2,7 +2,6 @@
 -- and back on when deactivated
 
 require 'gui/screen'
-require 'main'
 
 class 'Suspend'(Screen)
 

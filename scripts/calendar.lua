@@ -1,4 +1,5 @@
 require 'gui/screen'
+require 'gui/hovertext'
 
 --[[
     Appointments format:

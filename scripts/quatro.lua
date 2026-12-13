@@ -24,6 +24,7 @@ function QuatroDisplay:build()
 
 	self.font = Font('media/mono.ttf', 42)
 	self.clockFont = Font('media/digital7.ttf', 256 + 64)
+	self.textcolor = Color 'ffffff'
 
 	local background <close> = Rectangle(backgroundColor, true, { 0, 0, app.width, app.height })
 	self.renderList:add(background)
@@ -66,7 +67,7 @@ function QuatroDisplay:buildPageTwo()
 		btn,
 		'Photos',
 		function() startScreenSave() end,
-		textcolor,
+		self.textcolor,
 		framecolor,
 		backcolor,
 		self.pages[2]
@@ -77,7 +78,7 @@ function QuatroDisplay:buildPageTwo()
 		btn,
 		'Suspend',
 		function() suspend:activate() end,
-		textcolor,
+		self.textcolor,
 		framecolor,
 		backcolor,
 		self.pages[2]
@@ -88,7 +89,7 @@ function QuatroDisplay:buildPageTwo()
 		btn,
 		'Caffine',
 		function() caffine = not caffine end,
-		textcolor,
+		self.textcolor,
 		framecolor,
 		backcolor,
 		self.pages[2],
@@ -100,7 +101,7 @@ function QuatroDisplay:buildPageTwo()
 		btn,
 		'Chimes',
 		function() clockchimes = not clockchimes end,
-		textcolor,
+		self.textcolor,
 		framecolor,
 		backcolor,
 		self.pages[2],
@@ -109,14 +110,22 @@ function QuatroDisplay:buildPageTwo()
 
 	btn[1] = btn[1] + hSpacing
 	btn[2] = top
-	self.pageTwoInput:addButton(btn, 'Quit', function() quit() end, textcolor, framecolor, backcolor, self.pages[2])
+	self.pageTwoInput:addButton(
+		btn,
+		'Quit',
+		function() quit() end,
+		self.textcolor,
+		framecolor,
+		backcolor,
+		self.pages[2]
+	)
 
 	btn[2] = btn[2] + vSpacing
 	self.pageTwoInput:addButton(
 		btn,
 		'Restart',
 		function() restart() end,
-		textcolor,
+		self.textcolor,
 		framecolor,
 		backcolor,
 		self.pages[2]
@@ -127,7 +136,7 @@ function QuatroDisplay:buildPageTwo()
 		btn,
 		'Power off',
 		function() poweroff() end,
-		textcolor,
+		self.textcolor,
 		framecolor,
 		backcolor,
 		self.pages[2]
@@ -197,7 +206,7 @@ end
 function QuatroDisplay:activate(noUpdatePrevious)
 	Screen.activate(self, noUpdatePrevious)
 	self:setPage(1)
-	self:updateData()
+	addTask(function() self:updateData() end, 'updateData on activate')
 end
 
 function QuatroDisplay:updateClock()
@@ -216,10 +225,10 @@ function QuatroDisplay:getClockText()
 end
 
 function QuatroDisplay:updateView()
-	self.temperatureRect.texture = Texture(self.font, ('Temp: %.2f °C'):format(self.temperature), textcolor)
-	self.humidityRect.texture = Texture(self.font, ('Hum: %.2f RH'):format(self.humidity), textcolor)
-	self.tvocRect.texture = Texture(self.font, ('TVOC: %d ppb'):format(self.tvoc), textcolor)
-	self.pressureRect.texture = Texture(self.font, ('Pres: %.2f mbar'):format(self.pressure), textcolor)
+	self.temperatureRect.texture = Texture(self.font, ('Temp: %.2f °C'):format(self.temperature), self.textcolor)
+	self.humidityRect.texture = Texture(self.font, ('Hum: %.2f RH'):format(self.humidity), self.textcolor)
+	self.tvocRect.texture = Texture(self.font, ('TVOC: %d ppb'):format(self.tvoc), self.textcolor)
+	self.pressureRect.texture = Texture(self.font, ('Pres: %.2f mbar'):format(self.pressure), self.textcolor)
 	self.renderList:shouldRender()
 end
 

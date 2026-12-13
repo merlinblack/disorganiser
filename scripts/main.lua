@@ -89,7 +89,7 @@ function MainScreen:build()
 		print 'Weather update stopped.'
 	end
 
-	if not app.isPictureFrame then addTask(updateWeather, 'weather') end
+	if not app.isPictureFrame then addTask(updateWeather, 'weather-main') end
 
 	self.renderList:add(clockRenderList)
 	self.renderList:shouldRender()

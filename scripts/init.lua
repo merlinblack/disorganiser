@@ -3,17 +3,12 @@ require 'tasks'
 require 'gui/gui'
 require 'confirmdialog'
 require 'quit'
-require 'weatherGraphs'
-require 'weatherTrends'
 require 'garbage'
 require 'vader'
-require 'main'
-require 'main2'
 require 'minimenu'
 require 'quatro'
 require 'systemupdate'
 require 'screensaver'
-require 'calendar'
 require 'ledtouch'
 
 plainprint = print
@@ -41,6 +36,11 @@ pt(getTasks())
 
 machines = {
 	vimes = function()
+		require 'weatherGraphs'
+		require 'weatherTrends'
+		require 'calendar'
+		require 'main'
+		require 'main2'
 		mainScreen:activate()
 
 		addTask(function()
@@ -67,3 +67,6 @@ machines[app.hostname] = machines['quatro']
 machines[app.hostname]()
 
 print 'init.lua loaded.'
+
+require 'lem'
+lem:setPosition(100, 100)
